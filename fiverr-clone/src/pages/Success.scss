@@ -1,0 +1,20 @@
+.success-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 140px); 
+  padding: 20px;
+  background-color: #e6f7ff; 
+  text-align: center;
+}
+
+.success-message {
+  font-size: 24px;
+  color: #28a745; 
+  font-weight: 500;
+  max-width: 600px;
+  padding: 30px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}

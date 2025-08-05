@@ -1,0 +1,21 @@
+# Node modules for backend and frontend
+api/node_modules/
+fiverr-clone/node_modules/
+
+# Build/dist folders
+api/dist/
+fiverr-clone/dist/
+
+# Environment files
+api/.env
+fiverr-clone/.env
+
+# Logs
+*.log
+
+# System files
+.DS_Store
+
+# Editor-specific
+.vscode/
+.idea/
