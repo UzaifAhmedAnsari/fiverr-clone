@@ -10,20 +10,35 @@ function Gigs() {
   const [open, setOpen] = useState(false);
   const minRef = useRef();
   const maxRef = useRef();
+  
   const { search } = useLocation();
+  const queryParams = new URLSearchParams(search);
+
+const catParam = queryParams.get("cat");
+const searchParam = queryParams.get("search");
+
+const pageHeading = catParam
+    ? catParam.replace(/%20/g, " ")
+    : searchParam
+    ? `Search results for "${searchParam}"`
+    : "Gigs";
+
+const breadcrumbCategory = catParam
+    ? catParam.replace(/%20/g, " ")
+    : searchParam
+    ? "Search"
+    : "All Gigs";
 
   const { isLoading, error, data, refetch } = useQuery({
-
     queryKey: ["gigs"],
-   
-    queryFn: () =>
-      
+    queryFn: () =>    
       newRequest
         .get(
-          `${search ? `/gigs${search}&` : "/gigs?"}min=${minRef.current.value}&max=${maxRef.current.value}&sort=${sort}`
+          `/gigs?${catParam ? `cat=${catParam}&` : "" 
+          }${searchParam ? `search=${searchParam}&` : "" 
+          }min=${minRef.current.value}&max=${maxRef.current.value}&sort=${sort}`
         )
         .then((res) => {
-         
           return res.data;
         }),
   });
@@ -37,7 +52,7 @@ function Gigs() {
   
   useEffect(() => {
     refetch(); 
-  }, [sort, search]); 
+  }, [sort, catParam, searchParam]); 
 
 
   const apply = () => {
@@ -47,8 +62,8 @@ function Gigs() {
   return (
     <div className="gigs">
       <div className="container">
-        <span className="breadcrumbs">LIVER `{'>'}` GRAPHICS & DESIGN `{'>'}` </span>
-        <h1>AI Artists</h1>
+        <span className="breadcrumbs">FIVERR &gt; {breadcrumbCategory.toUpperCase()} &gt; {}</span>
+        <h1>{pageHeading}</h1>
         <p>
           Explore the boundaries of art and technology with Liverr's AI artists
         </p>
@@ -79,9 +94,10 @@ function Gigs() {
 
         <div className="cards">
           {isLoading
-            ? "loading"
+            ? "Loading..."
             : error
             ? "Something went wrong!"
+            : data.length === 0 ? "No gigs found for this category/search."
             : data.map((gig) => <GigCard key={gig._id} item={gig} />)}
         </div>
       </div>

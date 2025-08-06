@@ -72,7 +72,7 @@ function Gig() {
       ) : (
         <div className="container">
           <div className="left">
-            <span className="breadcrumbs">LIVERR &gt; GRAPHICS & DESIGN &gt; </span>
+            <span className="breadcrumbs">FIVERR &gt; {data.cat ? data.cat.toUpperCase() : "CATEGORY"} &gt; {}</span>
             <h1>{data.title}</h1>
             {isLoadingUser ? (
               "Loading seller info..."
