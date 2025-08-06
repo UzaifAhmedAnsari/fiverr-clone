@@ -11,10 +11,12 @@ const ConversationSchema = new Schema (
         sellerId: {
             type: String,
             required: true,
+            ref: 'User',
         },
         buyerId: {
             type: String,
             required: true,
+            ref: 'User',
         },
         readBySeller: {
             type: Boolean,

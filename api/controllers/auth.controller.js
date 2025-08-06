@@ -39,27 +39,32 @@ export const login = async (req, res, next) => {
         const { password, ...info } = user._doc;
 
         res
-        .cookie("accessToken", token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "strict",
-        })
-        .status(200)
-        .send(info);
-    } catch(err) {
-        next(err);
-    }
+      .cookie("accessToken", token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "Lax", 
+        maxAge: 24 * 60 * 60 * 1000, 
+        path: '/',
+      })
+      .status(200)
+      .send(info);
+  } catch (err) {
+    next(err);
+  }
 };
 
 export const logout = async (req, res) => {
   try {
     res
-      .clearCookie("accessToken", {
-        sameSite: "strict",
-        secure: process.env.NODE_ENV === "production",
-      })
-      .status(200)
-      .send("User has been logged out.");
+    .clearCookie("accessToken", {
+      sameSite: "Lax",
+      secure: process.env.NODE_ENV === "production",
+      httpOnly: true,
+      path: '/',
+      expires: new Date(0),
+    })
+    .status(200)
+    .send("User has been logged out.");
   } catch (err) {
     res.status(500).send("Logout failed.");
   }

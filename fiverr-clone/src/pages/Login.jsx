@@ -16,8 +16,8 @@ function Login() {
     try {
       const res = await newRequest.post("/auth/login", { username, password });
       localStorage.setItem("currentUser", JSON.stringify(res.data));
-
       navigate("/");
+      window.location.reload();
     } catch (err) {
       setError(err.response.data);
       console.log("Backend Error Response:", err.response.data);

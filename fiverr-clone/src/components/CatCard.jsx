@@ -9,8 +9,10 @@ function CatCard({ item }) {
     return null; 
   }
 
+
+
   return (
-    <Link to={`/gigs?cat=${encodeURIComponent(item.title || 'design')}`} className="link">
+    <Link to={`/gigs?cat=${encodeURIComponent(item.catDb)}`} className="link">
       <div className="catCard">
         <img src={item.img} alt={item.title || "Category Image"} /> 
         <span className="desc">{item.desc}</span>

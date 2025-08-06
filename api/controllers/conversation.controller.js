@@ -92,17 +92,20 @@ export const getSingleConversation = async (req, res, next) => {
 
 
 export const getConversations = async (req, res, next) => {
-  console.log("\n--- getConversations START ---");
   try {
     const conversations = await Conversation.find(
       req.isSeller ? { sellerId: req.userId } : { buyerId: req.userId }
-    ).sort({ updatedAt: -1 });
-    console.log("Conversations found for user:", conversations.length);
-    console.log("--- getConversations END ---\n");
+    ).sort({ updatedAt: -1 })
+    .populate({
+        path: 'sellerId',
+        select: 'username img' 
+      })
+      .populate({
+        path: 'buyerId',
+        select: 'username img'
+      });
     res.status(200).send(conversations);
   } catch (err) {
-    console.error("Error in getConversations controller:", err);
-    console.log("--- getConversations END (Error) ---\n");
     next(err);
   }
 };

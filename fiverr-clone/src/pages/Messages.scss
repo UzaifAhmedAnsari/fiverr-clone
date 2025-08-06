@@ -12,7 +12,8 @@
       align-items: center;
       margin-bottom: 30px;
 
-      h1 {}
+      h1 {
+      }
 
       button {
         background-color: #1dbf73;
@@ -62,6 +63,18 @@
         &.active {
           background-color: #1dbf730f;
         }
+      }
+    }
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      .profile-pic {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        object-fit: cover;
       }
     }
   }

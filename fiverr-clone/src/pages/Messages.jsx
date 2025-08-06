@@ -55,14 +55,30 @@ const Messages = () => {
               {data.map((c) => (
                 <tr
                   className={
-                    (currentUser.isSeller && !c.readBySeller) ||
-                    (!currentUser.isSeller && !c.readByBuyer)
-                      ? "active"
-                      : ""
+                    ((currentUser.isSeller && !c.readBySeller) ||
+                      (!currentUser.isSeller && !c.readByBuyer)) &&
+                    "active"
                   }
                   key={c.id}
                 >
-                  <td>{currentUser.isSeller ? c.buyerId : c.sellerId}</td>
+                  <td>
+                    <div className="user-info">
+                      <img
+                        src={
+                          currentUser.isSeller
+                            ? c.buyerId?.img || "/img/noavatar.jpg" 
+                            : c.sellerId?.img || "/img/noavatar.jpg" 
+                        }
+                        alt=""
+                        className="profile-pic"
+                      />
+                      <span>
+                        {currentUser.isSeller
+                          ? c.buyerId?.username 
+                          : c.sellerId?.username}
+                      </span>
+                    </div>
+                  </td>
                   <td>
                     <Link to={`/message/${c.id}`} className="link">
                       {c?.lastMessage?.substring(0, 100)}...

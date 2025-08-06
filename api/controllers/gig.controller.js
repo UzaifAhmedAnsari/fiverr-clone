@@ -2,18 +2,22 @@ import Gig from "../models/gig.model.js";
 import createError from "../utils/createError.js";
 
 export const createGig = async (req, res, next) => {
-  if (!req.isSeller)
+  if (!req.isSeller) {
+    console.log(
+      "Gig Create Debug: Attempt to create gig by non-seller. req.userId:",
+      req.userId
+    );
     return next(createError(403, "Only sellers can create a gig!"));
+  }
 
+  console.log("Gig Create Debug: Creating gig for userId:", req.userId);
   const newGig = new Gig({ userId: req.userId, ...req.body });
 
   try {
     const savedGig = await newGig.save();
     res.status(201).json(savedGig);
   } catch (err) {
-    console.error("Error creating gig:", err);
     if (err.name === "ValidationError") {
-      console.error("Mongoose Validation Errors details:", err.errors);
     }
     next(err);
   }
@@ -49,8 +53,6 @@ export const getGig = async (req, res, next) => {
 export const getGigs = async (req, res, next) => {
   const q = req.query;
 
-  console.log("Incoming getGigs query:", q);
-
   const filters = {
     ...(q.userId && { userId: q.userId }),
     ...(q.cat && { cat: q.cat }),
@@ -60,16 +62,11 @@ export const getGigs = async (req, res, next) => {
     ...(q.search && { title: { $regex: q.search, $options: "i" } }),
   };
 
-  console.log("Constructed filters for getGigs:", filters);
-
   try {
     const gigs = await Gig.find(filters).sort({ [q.sort]: -1 });
-
     console.log("Gigs found in backend:", gigs);
-
     res.status(200).send(gigs);
   } catch (err) {
-    
     console.error("Error fetching gigs in backend:", err);
 
     next(err);
